@@ -1,0 +1,27 @@
+# ── CRITICAL ────────────────────────────────────────────────────────────
+# The TenebraOS PRIVATE signing key lives in signing/gnupg/.
+# It must NEVER be committed. If this rule is ever removed and the key
+# lands in history, the key is burned: revoke, rotate, re-sign everything.
+signing/
+*.key
+*.gpg
+.gnupg/
+*.asc
+# (the PUBLIC key is published from tenebra-installer/default/pacman/ —
+#  the *.asc rule here is belt-and-braces for this repo only)
+# ────────────────────────────────────────────────────────────────────────
+
+# built packages / db — the repo cache is data, not source
+*.pkg.tar.zst
+*.pkg.tar.zst.sig
+*.db
+*.db.tar.zst
+*.files
+*.files.tar.zst
+
+# scratch
+*.bak
+.env
+.netrc
+.DS_Store
+*.swp
